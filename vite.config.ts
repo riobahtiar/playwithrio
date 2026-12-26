@@ -11,7 +11,13 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart(),
-    netlify(),
+    netlify({
+      dev: {
+        // App targets standard Netlify Functions (not Deno Edge Functions),
+        // so disable local Deno Edge Functions emulation during `bun run dev`.
+        edgeFunctions: { enabled: false },
+      },
+    }),
     viteReact(),
   ],
 })
