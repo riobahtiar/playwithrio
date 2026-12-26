@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.output/
+.netlify/
+.tanstack/
+.vinxi/
+.env
+.env.local
+.DS_Store
+*.log
