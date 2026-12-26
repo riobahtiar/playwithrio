@@ -1,36 +1,43 @@
-# PlayWithRio — TanStack Start + Bun + Netlify
+# PlayWithRio — Creative 3D, Architecture, Game & 2D Playground
 
-A TanStack Start application demonstrating file-based TanStack Router routes, Zod-validated search params, route loaders, typed server functions, full-document SSR, streaming, explicit server-only boundaries, and per-route SSR modes—developed with **Bun** and deployed to **Netlify** without changing the application model.
+**PlayWithRio** is a modular interactive playground managed by **TanStack Start**, built with **Bun** in development and deployed to **Netlify** in production. It hosts Three.js architectural models, 3D mini-games, generative 2D design studies, and motion/animation labs under one clean, reusable architecture.
 
-## Architecture
+## Highlights
 
-| Route | SSR Mode | Key Capabilities |
-| :--- | :--- | :--- |
-| `/` | `ssr: true` | Full-document SSR, critical loader metrics, `defer()` + `<Suspense>`/`<Await>` streamed activity feed, typed `POST` server function |
-| `/releases` | `ssr: true` | Zod `validateSearch` with `.catch()` fallback defaults, `loaderDeps`, typed `GET` server function, semantic `<search>` filtering & pagination |
-| `/releases/$releaseId` | `ssr: true` | Dynamic param route, dynamic `head()` metadata, `defer()` streamed audit checks, typed `POST` mutations + `router.invalidate()` |
-| `/telemetry` | `ssr: 'data-only'` | Server-side loader data serialized into the document while the HiDPI `<canvas>` chart mounts strictly client-side |
-| `/workbench` | `ssr: false` | Client-only SPA route for `localStorage` state + on-demand `POST` server function boundary tester |
-| `/api/health` | Server Route | Portable TanStack Start `server.handlers.GET` JSON health endpoint |
+- **Playground Manager Homepage (`/`):** Full-document SSR catalog with category tabs (`Architecture`, `3D & Shaders`, `Games`, `2D Design`, `Animation`), Zod-validated search & engine filters, and streaming server insights (`defer()` + `<Suspense>` + `<Await>`).
+- **Per-Route SSR Strategy:**
+  - `ssr: true` on `/` and `/kits` for fast full-document HTML and SEO.
+  - `ssr: 'data-only'` on `/projects/$slug` so manifests, server presets, and `<head>` metadata load on the server while WebGL/Three.js and HiDPI Canvas 2D stages mount cleanly on the client.
+  - `ssr: false` on `/sandbox` for local-first `localStorage` notes plus on-demand server RPC testing.
+- **Two-Tier Reusability Model:**
+  - **Shared Kits (`src/kits/`):** Foundational Three.js (`ThreeStage`, lighting rigs, PBR architectural materials, ground grid), Canvas 2D (`Canvas2DStage`), and accessible UI controls (`StageShell`, `ControlPanel`, `Badges`).
+  - **Cross-Project Public Exports (`src/projects/<slug>/exports.ts`):** Projects can expose reusable primitives for other projects (e.g., `courtyard-tower` directly imports slabs, glass curtain walls, and timber colonnades from `modern-pavilion/exports.ts`).
+- **Explicit Server-Only Boundaries & Future Backend/Auth Readiness:** Server logic lives behind `createServerOnlyFn` in `src/platform/` (`auth/session.server.ts`, `backend/store.server.ts`, `server/runtime.server.ts`) and typed `createServerFn` RPCs.
 
-### Explicit Server-Only Boundaries
+## Starter Projects
 
-- `src/server/runtime.server.ts`: Wraps `node:crypto` and `process.env` access inside `createServerOnlyFn` so server-only modules never leak into client bundles.
-- `src/server/releases.server.ts`: Domain logic and server data store behind `createServerOnlyFn`.
-- `src/server/releases.functions.ts`: Typed RPC boundary using `createServerFn` + `.inputValidator(zodSchema)` + `createMiddleware`.
+| Project | Category | Engine | Reuses / Exports |
+| :--- | :--- | :--- | :--- |
+| **Modern Cantilever Pavilion** (`/projects/modern-pavilion`) | Architecture | Three.js | Uses `~/kits/three` & `~/kits/ui`; exports `createArchitecturalSlab`, `createGlassCurtainWall`, `createTimberColonnade` |
+| **Terraced Courtyard Tower** (`/projects/courtyard-tower`) | Architecture | Three.js | Uses `~/kits/three` **and** imports primitives from `~/projects/modern-pavilion/exports` |
+| **Orbital Lane Runner** (`/projects/orbital-runner`) | Games | Three.js | Uses `~/kits/three` (`ThreeStage`, `createStudioLighting`) |
+| **Flow Field Atelier** (`/projects/flow-field-atelier`) | 2D Design | Canvas 2D | Uses `~/kits/canvas2d` (`Canvas2DStage`) with PNG export |
+| **Spring Harmonic Lab** (`/projects/spring-harmonic-lab`) | Animation | Canvas 2D | Uses `~/kits/canvas2d` (`Canvas2DStage`) |
 
-### Runtime Portability (Bun Dev → Netlify Prod)
-
-- `vite.config.ts` attaches `@netlify/vite-plugin-tanstack-start` alongside `tanstackStart()`, `viteReact()`, and `@tailwindcss/vite`.
-- `netlify.toml` configures `bun run build` and `dist/client`.
-- Zero Netlify-specific APIs appear inside `src/routes/` or `src/server/`.
-
-## Commands
+## Quick Start
 
 ```bash
 bun install
-bun run dev        # Start local dev server on http://localhost:3000
-bun run typecheck  # Run TypeScript strict type checking
-bun run build      # Build client + Netlify serverless output
+bun run dev        # Start local dev server at http://localhost:3000
+bun run typecheck  # Strict TypeScript check
+bun run build      # Build client + SSR + Netlify serverless output
 bun run check      # Typecheck + production build
 ```
+
+## Documentation
+
+- **For AI Coding Agents:** [AGENTS.md](AGENTS.md)
+- **System Architecture & Boundaries:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **Creating a New Project:** [docs/CREATING_A_PROJECT.md](docs/CREATING_A_PROJECT.md)
+- **Reusable Kits & Cross-Project Sharing:** [docs/REUSABLE_KITS.md](docs/REUSABLE_KITS.md)
+- **Backend & Authentication Integration:** [docs/BACKEND_AND_AUTH.md](docs/BACKEND_AND_AUTH.md)

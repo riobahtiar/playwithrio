@@ -1,18 +1,19 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { createServerOnlyFn } from '@tanstack/react-start'
-import type { RuntimeSummary } from '~/lib/schemas'
+import type { RuntimeSummary } from '~/platform/types'
 
 /**
- * Explicit server-only boundary using `createServerOnlyFn`.
- * Any attempt to execute these helpers on the client throws at runtime,
- * and server-only imports (`node:crypto`, `process.env`) stay out of client bundles.
+ * Reads neutral server runtime diagnostics behind an explicit `createServerOnlyFn`
+ * boundary so `node:crypto` and `process.env` never leak into client bundles.
  */
 export const readServerRuntimeInfo = createServerOnlyFn((): RuntimeSummary => {
-  const isBun = typeof (globalThis as { Bun?: unknown }).Bun !== 'undefined'
-  const isNetlify = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME)
+  const bunRuntime = (globalThis as { Bun?: { version?: string } }).Bun
+  const isNetlify = Boolean(
+    process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME,
+  )
 
-  const runtime = isBun
-    ? `Bun ${(globalThis as { Bun?: { version?: string } }).Bun?.version ?? 'dev'}`
+  const runtime = bunRuntime
+    ? `Bun ${bunRuntime.version ?? 'dev'}`
     : isNetlify
       ? 'Netlify Serverless Runtime'
       : 'Node.js Runtime'
@@ -26,6 +27,10 @@ export const readServerRuntimeInfo = createServerOnlyFn((): RuntimeSummary => {
   }
 })
 
+/**
+ * Signs an arbitrary payload on the server using a server-only environment secret.
+ * Used by the `/sandbox` route to verify explicit server boundary isolation.
+ */
 export const signServerPayload = createServerOnlyFn((payload: string) => {
   const secret = process.env.APP_SIGNING_SECRET ?? 'dev-ephemeral-signing-key'
   const digest = createHash('sha256')
@@ -40,10 +45,16 @@ export const signServerPayload = createServerOnlyFn((payload: string) => {
   }
 })
 
+/**
+ * Generates a prefixed server-side identifier.
+ */
 export const createServerId = createServerOnlyFn((prefix: string): string => {
   return `${prefix}_${randomUUID().slice(0, 8)}`
 })
 
+/**
+ * Delays execution on the server (used to demonstrate non-blocking streaming SSR).
+ */
 export const sleepOnServer = createServerOnlyFn((ms: number) => {
   return new Promise<void>((resolve) => {
     setTimeout(resolve, ms)

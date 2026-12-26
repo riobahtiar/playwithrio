@@ -10,25 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TelemetryRouteImport } from './routes/telemetry'
-import { Route as WorkbenchRouteImport } from './routes/workbench'
+import { Route as KitsRouteImport } from './routes/kits'
+import { Route as SandboxRouteImport } from './routes/sandbox'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
-import { Route as ReleasesIndexRouteImport } from './routes/releases/index'
-import { Route as ReleasesReleaseIdRouteImport } from './routes/releases/$releaseId'
+import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TelemetryRoute = TelemetryRouteImport.update({
-  id: '/telemetry',
-  path: '/telemetry',
+const KitsRoute = KitsRouteImport.update({
+  id: '/kits',
+  path: '/kits',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkbenchRoute = WorkbenchRouteImport.update({
-  id: '/workbench',
-  path: '/workbench',
+const SandboxRoute = SandboxRouteImport.update({
+  id: '/sandbox',
+  path: '/sandbox',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -36,76 +35,49 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReleasesIndexRoute = ReleasesIndexRouteImport.update({
-  id: '/releases/',
-  path: '/releases/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReleasesReleaseIdRoute = ReleasesReleaseIdRouteImport.update({
-  id: '/releases/$releaseId',
-  path: '/releases/$releaseId',
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/telemetry': typeof TelemetryRoute
-  '/workbench': typeof WorkbenchRoute
+  '/kits': typeof KitsRoute
+  '/sandbox': typeof SandboxRoute
   '/api/health': typeof ApiHealthRoute
-  '/releases/$releaseId': typeof ReleasesReleaseIdRoute
-  '/releases/': typeof ReleasesIndexRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/telemetry': typeof TelemetryRoute
-  '/workbench': typeof WorkbenchRoute
+  '/kits': typeof KitsRoute
+  '/sandbox': typeof SandboxRoute
   '/api/health': typeof ApiHealthRoute
-  '/releases/$releaseId': typeof ReleasesReleaseIdRoute
-  '/releases': typeof ReleasesIndexRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/telemetry': typeof TelemetryRoute
-  '/workbench': typeof WorkbenchRoute
+  '/kits': typeof KitsRoute
+  '/sandbox': typeof SandboxRoute
   '/api/health': typeof ApiHealthRoute
-  '/releases/$releaseId': typeof ReleasesReleaseIdRoute
-  '/releases/': typeof ReleasesIndexRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/telemetry'
-    | '/workbench'
-    | '/api/health'
-    | '/releases/$releaseId'
-    | '/releases/'
+  fullPaths: '/' | '/kits' | '/sandbox' | '/api/health' | '/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/telemetry'
-    | '/workbench'
-    | '/api/health'
-    | '/releases/$releaseId'
-    | '/releases'
+  to: '/' | '/kits' | '/sandbox' | '/api/health' | '/projects/$slug'
   id:
-    | '__root__'
-    | '/'
-    | '/telemetry'
-    | '/workbench'
-    | '/api/health'
-    | '/releases/$releaseId'
-    | '/releases/'
+    '__root__' | '/' | '/kits' | '/sandbox' | '/api/health' | '/projects/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  TelemetryRoute: typeof TelemetryRoute
-  WorkbenchRoute: typeof WorkbenchRoute
+  KitsRoute: typeof KitsRoute
+  SandboxRoute: typeof SandboxRoute
   ApiHealthRoute: typeof ApiHealthRoute
-  ReleasesReleaseIdRoute: typeof ReleasesReleaseIdRoute
-  ReleasesIndexRoute: typeof ReleasesIndexRoute
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -117,18 +89,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/telemetry': {
-      id: '/telemetry'
-      path: '/telemetry'
-      fullPath: '/telemetry'
-      preLoaderRoute: typeof TelemetryRouteImport
+    '/kits': {
+      id: '/kits'
+      path: '/kits'
+      fullPath: '/kits'
+      preLoaderRoute: typeof KitsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/workbench': {
-      id: '/workbench'
-      path: '/workbench'
-      fullPath: '/workbench'
-      preLoaderRoute: typeof WorkbenchRouteImport
+    '/sandbox': {
+      id: '/sandbox'
+      path: '/sandbox'
+      fullPath: '/sandbox'
+      preLoaderRoute: typeof SandboxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -138,18 +110,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/releases/': {
-      id: '/releases/'
-      path: '/releases'
-      fullPath: '/releases/'
-      preLoaderRoute: typeof ReleasesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/releases/$releaseId': {
-      id: '/releases/$releaseId'
-      path: '/releases/$releaseId'
-      fullPath: '/releases/$releaseId'
-      preLoaderRoute: typeof ReleasesReleaseIdRouteImport
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -157,11 +122,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  TelemetryRoute: TelemetryRoute,
-  WorkbenchRoute: WorkbenchRoute,
+  KitsRoute: KitsRoute,
+  SandboxRoute: SandboxRoute,
   ApiHealthRoute: ApiHealthRoute,
-  ReleasesReleaseIdRoute: ReleasesReleaseIdRoute,
-  ReleasesIndexRoute: ReleasesIndexRoute,
+  ProjectsSlugRoute: ProjectsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

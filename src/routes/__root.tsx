@@ -14,11 +14,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'PlayWithRio — TanStack Start Release Workbench' },
+      { title: 'PlayWithRio — 3D, Architecture, Game & 2D Creative Playground' },
       {
         name: 'description',
         content:
-          'TanStack Start application with file-based routing, validated search params, typed server functions, streaming SSR, and per-route SSR modes.',
+          'Modular TanStack Start playground managing interactive Three.js architecture studies, 3D games, generative 2D design, and animation labs with reusable kits.',
       },
     ],
     links: [{ rel: 'stylesheet', href: appCss }],
@@ -31,11 +31,12 @@ export const Route = createRootRoute({
 function RootLayout() {
   return (
     <RootDocument>
-      <div className="min-h-dvh flex flex-col">
+      <div className="flex min-h-dvh flex-col">
         <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <Link
               to="/"
+              search={{}}
               className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-slate-900"
             >
               <span
@@ -46,7 +47,7 @@ function RootLayout() {
               </span>
               <span>PlayWithRio</span>
               <span className="hidden rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] font-normal text-slate-600 sm:inline">
-                TanStack Start
+                Creative Playground
               </span>
             </Link>
 
@@ -55,45 +56,30 @@ function RootLayout() {
                 <li>
                   <Link
                     to="/"
+                    search={{}}
                     activeOptions={{ exact: true }}
                     className="nav-link"
                     activeProps={{ 'aria-current': 'page' }}
                   >
-                    Overview
+                    Playground
                   </Link>
                 </li>
                 <li>
                   <Link
-                    to="/releases"
-                    search={{
-                      q: '',
-                      status: 'all',
-                      env: 'all',
-                      sort: 'newest',
-                      page: 1,
-                    }}
+                    to="/kits"
                     className="nav-link"
                     activeProps={{ 'aria-current': 'page' }}
                   >
-                    Releases
+                    Reusable Kits
                   </Link>
                 </li>
                 <li>
                   <Link
-                    to="/telemetry"
+                    to="/sandbox"
                     className="nav-link"
                     activeProps={{ 'aria-current': 'page' }}
                   >
-                    Telemetry
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/workbench"
-                    className="nav-link"
-                    activeProps={{ 'aria-current': 'page' }}
-                  >
-                    Workbench
+                    Sandbox
                   </Link>
                 </li>
               </ul>
@@ -108,7 +94,8 @@ function RootLayout() {
         <footer className="border-t border-slate-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-slate-600 sm:px-6">
             <p>
-              TanStack Start · File-based Router · Streaming SSR · Explicit Server Boundaries
+              PlayWithRio · TanStack Start Playground Manager · Three.js · Canvas 2D ·
+              Reusable Kits
             </p>
             <div className="flex items-center gap-4 font-mono">
               <a
@@ -146,7 +133,7 @@ function RootErrorComponent({ error, reset }: ErrorComponentProps) {
       <main className="mx-auto max-w-2xl px-4 py-16">
         <div className="rounded-xl border border-rose-200 bg-white p-6 shadow-xs">
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-rose-700">
-            Application Error
+            Playground Error
           </p>
           <h1 className="mt-2 text-2xl font-semibold text-slate-900">
             Something went wrong while rendering this route
@@ -164,9 +151,10 @@ function RootErrorComponent({ error, reset }: ErrorComponentProps) {
             </button>
             <Link
               to="/"
+              search={{}}
               className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
-              Return home
+              Return to Playground
             </Link>
           </div>
         </div>
@@ -182,30 +170,24 @@ function RootNotFoundComponent() {
         404 · Not Found
       </p>
       <h1 className="mt-2 text-2xl font-semibold text-slate-900">
-        Route not found
+        Playground project or route not found
       </h1>
       <p className="mt-2 text-sm text-slate-600">
-        The requested route or release record does not exist.
+        Check the URL slug or return to the Playground Manager catalog.
       </p>
       <div className="mt-6 flex justify-center gap-3">
         <Link
           to="/"
+          search={{ q: '', category: 'all', engine: 'all', sort: 'featured' }}
           className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
         >
-          Go to Overview
+          Browse Playground
         </Link>
         <Link
-          to="/releases"
-          search={{
-            q: '',
-            status: 'all',
-            env: 'all',
-            sort: 'newest',
-            page: 1,
-          }}
+          to="/kits"
           className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
-          Browse Releases
+          View Reusable Kits
         </Link>
       </div>
     </section>
