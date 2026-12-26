@@ -6,7 +6,8 @@ Operating manual for AI coding agents working in **PlayWithRio**.
 
 **PlayWithRio** is a modular creative and interactive playground managed by **TanStack Start**. It hosts many independent interactive projects across **Architecture** (3D houses, pavilions, spatial studies), **3D & Shaders** (Three.js), **Games**, **2D Design** (Canvas/SVG), and **Animation**, while keeping building blocks cleanly reusable across projects and keeping server/backend/auth capabilities behind explicit boundaries.
 
-- **Runtime:** Bun in local development (`bun run dev`), Netlify in production (`@netlify/vite-plugin-tanstack-start` + `netlify.toml`).
+- **Live Deployment:** https://playwithrio.netlify.app/
+- **Runtime:** Pure **Bun** in local development (`bun dev`, which runs `bun --bun vite dev --port 3000`); **Netlify** deployment target attached only during builds (`bun run build` via `@netlify/vite-plugin-tanstack-start` + `netlify.toml`) for production and deploy previews.
 - **Language:** Write **all** documentation, comments, JSDoc, commit messages, and UI copy in **English**.
 
 ---
@@ -85,7 +86,31 @@ See [docs/CREATING_A_PROJECT.md](docs/CREATING_A_PROJECT.md) for a full copy-pas
 
 ---
 
-## 6. Verification Commands
+## 6. Git, Branching & Pull Request Policy (Mandatory)
+
+`master` is protected by an active GitHub Ruleset that blocks direct pushes, force pushes, and branch deletion (including for repository admins) and requires Pull Requests with all review threads resolved. In addition, the following repository conventions apply to all agents:
+
+1. **Never commit or push directly to `master`.**
+2. **Never switch branches in the shared main checkout.** Isolate every task in a dedicated git worktree branched off `origin/master` and install dependencies inside it:
+   ```bash
+   git fetch origin
+   git worktree add -b <type>/<short-slug> ../playwithrio-<short-slug> origin/master
+   cd ../playwithrio-<short-slug> && bun install
+   ```
+3. Run `bun run check` inside the worktree before opening a Pull Request (team convention).
+4. Push the feature branch and open a Pull Request targeting `master` (`gh pr create --base master`).
+5. Once all review threads are resolved, squash-merge from the main checkout and clean up the worktree, local branch, remote branch, and remote-tracking refs:
+   ```bash
+   gh pr merge <number> --squash
+   git worktree remove ../playwithrio-<short-slug>
+   git branch -D <type>/<short-slug>
+   git push origin --delete <type>/<short-slug>   # if remote branch was not auto-deleted
+   git fetch --prune
+   ```
+
+---
+
+## 7. Verification Commands
 
 Run these commands after any meaningful change:
 
@@ -100,7 +125,7 @@ Before concluding a task that adds server code, verify that `dist/client/` conta
 
 ---
 
-## 7. Deep Reference Docs
+## 8. Deep Reference Docs
 
 - [README.md](README.md) — Human overview and quick start
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Layered architecture diagram and boundary rationale
