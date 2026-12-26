@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev --port 3000",
+    "dev": "bun --bun vite dev --port 3000",
     "build": "vite build",
-    "preview": "vite preview --port 3000",
+    "preview": "bun --bun vite preview --port 3000",
     "typecheck": "tsc --noEmit",
     "check": "bun run typecheck && bun run build"
   },

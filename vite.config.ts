@@ -4,20 +4,16 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   resolve: {
     tsconfigPaths: true,
   },
   plugins: [
     tailwindcss(),
     tanstackStart(),
-    netlify({
-      dev: {
-        // App targets standard Netlify Functions (not Deno Edge Functions),
-        // so disable local Deno Edge Functions emulation during `bun run dev`.
-        edgeFunctions: { enabled: false },
-      },
-    }),
+    // Only attach the Netlify deployment target during production/staging builds;
+    // local `bun dev` runs purely on Bun + Vite + TanStack Start.
+    ...(command === 'build' ? [netlify()] : []),
     viteReact(),
   ],
-})
+}))
