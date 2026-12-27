@@ -116,7 +116,11 @@ export function createArchitecturalMaterials(): ArchitecturalMaterialPalette {
  */
 export function disposeObjectTree(root: THREE.Object3D): void {
   root.traverse((obj) => {
-    if (obj instanceof THREE.Mesh) {
+    if (
+      obj instanceof THREE.Mesh ||
+      obj instanceof THREE.Line ||
+      obj instanceof THREE.Points
+    ) {
       obj.geometry.dispose()
       if (Array.isArray(obj.material)) {
         for (const material of obj.material) {

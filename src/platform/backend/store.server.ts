@@ -4,6 +4,48 @@ import { createServerId, sleepOnServer } from '~/platform/server/runtime.server'
 
 const INITIAL_PRESETS: ProjectPreset[] = [
   {
+    id: 'preset_rumah1001_floor1',
+    projectSlug: 'rumah-1001',
+    name: 'Ground Floor & Compound',
+    author: 'Rio',
+    params: {
+      floorMode: 'floor1',
+      cameraView: 'front',
+      lighting: 'noon',
+      powerMode: 'hybrid',
+      showFence: true,
+    },
+    createdAt: '2026-12-27T12:00:00.000Z',
+  },
+  {
+    id: 'preset_rumah1001_backyard',
+    projectSlug: 'rumah-1001',
+    name: 'Backyard, Badminton & Power House',
+    author: 'Rio',
+    params: {
+      floorMode: 'floor1',
+      cameraView: 'backyard',
+      lighting: 'golden',
+      powerMode: 'solar',
+      showFence: true,
+    },
+    createdAt: '2026-12-27T12:05:00.000Z',
+  },
+  {
+    id: 'preset_rumah1001_rooftop',
+    projectSlug: 'rumah-1001',
+    name: 'Rooftop Garden & 11 kWp Solar',
+    author: 'Rio',
+    params: {
+      floorMode: 'all',
+      cameraView: 'rooftop',
+      lighting: 'morning',
+      powerMode: 'solar',
+      showFence: true,
+    },
+    createdAt: '2026-12-27T12:10:00.000Z',
+  },
+  {
     id: 'preset_pavilion_golden',
     projectSlug: 'modern-pavilion',
     name: 'Golden Hour Showcase',

@@ -44,7 +44,35 @@ export const Route = createFileRoute('/projects/$slug')({
     ],
   }),
   component: ProjectStageRoute,
+  notFoundComponent: ProjectNotFound,
 })
+
+function ProjectNotFound() {
+  return (
+    <div className="mx-auto max-w-xl px-4 py-16">
+      <section className="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-xs">
+        <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+          404
+        </p>
+        <h1 className="mt-2 text-2xl font-semibold text-slate-900">
+          Project not found
+        </h1>
+        <p className="mt-2 text-sm text-slate-600">
+          The interactive playground project you requested does not exist.
+        </p>
+        <div className="mt-6 flex justify-center">
+          <Link
+            to="/"
+            search={{}}
+            className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
+          >
+            Back to Explore
+          </Link>
+        </div>
+      </section>
+    </div>
+  )
+}
 
 function ProjectStageRoute() {
   const { manifest, presets, neighbors } = Route.useLoaderData()

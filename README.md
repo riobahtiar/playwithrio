@@ -20,6 +20,7 @@
 
 | Project | Category | Engine | Reuses / Exports |
 | :--- | :--- | :--- | :--- |
+| **Rumah 1001** (`/projects/rumah-1001`) | Architecture | Three.js | Uses `~/kits/three`, `~/kits/ui` & `modern-pavilion/exports`; exports `createRosterWall`, `createSolarPanelArray`, `createCeilingFan`, `createStylizedCar`, `createBydSealion7`, `createStylizedMotorbike` |
 | **Modern Cantilever Pavilion** (`/projects/modern-pavilion`) | Architecture | Three.js | Uses `~/kits/three` & `~/kits/ui`; exports `createArchitecturalSlab`, `createGlassCurtainWall`, `createTimberColonnade` |
 | **Terraced Courtyard Tower** (`/projects/courtyard-tower`) | Architecture | Three.js | Uses `~/kits/three` **and** imports primitives from `~/projects/modern-pavilion/exports` |
 | **Orbital Lane Runner** (`/projects/orbital-runner`) | Games | Three.js | Uses `~/kits/three` (`ThreeStage`, `createStudioLighting`) |
