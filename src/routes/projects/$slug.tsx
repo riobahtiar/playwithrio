@@ -5,12 +5,7 @@ import {
   useRouter,
 } from '@tanstack/react-router'
 import { Suspense, lazy, useMemo } from 'react'
-import {
-  CategoryBadge,
-  EngineBadge,
-  ProjectStatusBadge,
-  SsrModeBadge,
-} from '~/kits/ui'
+import { CategoryBadge } from '~/kits/ui'
 import {
   getProjectStageDataFn,
   saveProjectPresetFn,
@@ -18,13 +13,11 @@ import {
 import { PROJECT_LOADERS } from '~/projects/registry'
 
 /**
- * Interactive Project Stage (`/projects/$slug`).
+ * Full-bleed Interactive Project Viewer (`/projects/$slug`).
  *
- * Uses `ssr: 'data-only'`:
- * - The route `loader` runs on the server (fetching the project manifest,
- *   server presets, adjacent links, and SEO metadata).
- * - The WebGL/Three.js or HiDPI Canvas 2D stage renders strictly on the client,
- *   avoiding SSR hydration mismatches while preserving fast server-fed data.
+ * Uses `ssr: 'data-only'` so project metadata, presets, and SEO `<head>` load
+ * on the server while the 3D WebGL or 2D Canvas viewport mounts cleanly on the
+ * client across the full available screen area.
  */
 export const Route = createFileRoute('/projects/$slug')({
   ssr: 'data-only',
@@ -40,13 +33,13 @@ export const Route = createFileRoute('/projects/$slug')({
       {
         title: loaderData?.manifest
           ? `${loaderData.manifest.title} — PlayWithRio`
-          : 'Playground Project — PlayWithRio',
+          : 'PlayWithRio',
       },
       {
         name: 'description',
         content:
           loaderData?.manifest?.summary ??
-          'Interactive playground project managed by TanStack Start.',
+          'Interactive creative experience in PlayWithRio.',
       },
     ],
   }),
@@ -54,7 +47,7 @@ export const Route = createFileRoute('/projects/$slug')({
 })
 
 function ProjectStageRoute() {
-  const { manifest, presets, neighbors, runtime } = Route.useLoaderData()
+  const { manifest, presets, neighbors } = Route.useLoaderData()
   const router = useRouter()
 
   if (!manifest) return null
@@ -82,146 +75,91 @@ function ProjectStageRoute() {
     await router.invalidate()
   }
 
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          to="/"
-          search={{}}
-          className="text-sm font-medium text-teal-700 hover:text-teal-900"
-        >
-          ← Back to Playground Catalog
-        </Link>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <SsrModeBadge mode="ssr: 'data-only'" />
-          <span className="font-mono text-xs text-slate-500">
-            Data loaded by {runtime.runtime} · req {runtime.requestId}
-          </span>
-        </div>
-      </div>
-
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <CategoryBadge category={manifest.category} />
-              <EngineBadge engine={manifest.engine} />
-              <ProjectStatusBadge status={manifest.status} />
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-              {manifest.title}
-            </h1>
-            <p className="max-w-3xl text-sm text-slate-600">{manifest.summary}</p>
-          </div>
-          <span className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-xs text-slate-700">
-            src/projects/{manifest.slug}/
-          </span>
-        </div>
-      </header>
-
-      {LazyProject ? (
-        <Suspense
-          fallback={
-            <div
-              role="status"
-              aria-live="polite"
-              className="flex h-[460px] items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white text-sm text-slate-600"
-            >
-              Loading interactive {manifest.engine} module…
-            </div>
-          }
-        >
-          <LazyProject
-            manifest={manifest}
-            presets={presets}
-            onSavePreset={handleSavePreset}
-          />
-        </Suspense>
-      ) : (
-        <div className="rounded-2xl border border-rose-200 bg-white p-8 text-sm text-rose-800">
-          No lazy loader registered in <code>PROJECT_LOADERS</code> for{' '}
-          <code>{manifest.slug}</code>.
-        </div>
-      )}
-
-      {/* Architecture & Reuse Metadata Panel */}
-      <div className="grid gap-5 md:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h2 className="text-sm font-semibold text-slate-900">
-            Shared Kits &amp; Cross-Project Dependencies
-          </h2>
-          <ul className="mt-3 space-y-2 font-mono text-xs text-slate-700">
-            {manifest.uses.map((dep) => (
-              <li
-                key={dep}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"
-              >
-                {dep}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <h2 className="text-sm font-semibold text-slate-900">
-            Public Reusable Exports
-          </h2>
-          {manifest.reusableExports && manifest.reusableExports.length > 0 ? (
-            <ul className="mt-3 space-y-2 text-xs text-slate-700">
-              {manifest.reusableExports.map((exp) => (
-                <li
-                  key={exp.symbol}
-                  className="rounded-lg border border-teal-200 bg-teal-50/50 px-3 py-2"
-                >
-                  <p className="font-mono font-semibold text-teal-900">
-                    {exp.symbol}{' '}
-                    <span className="font-normal text-slate-600">
-                      from {exp.importPath}
-                    </span>
-                  </p>
-                  <p className="mt-0.5 text-slate-600">{exp.description}</p>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-3 text-xs text-slate-600">
-              This project has no public cross-project exports yet. To share a
-              building block with another project, add an{' '}
-              <code className="font-mono">exports.ts</code> file or promote it to{' '}
-              <code className="font-mono">src/kits/</code>.
-            </p>
-          )}
-        </section>
-      </div>
-
-      {/* Prev / Next Project Navigation */}
-      <nav
-        aria-label="Adjacent projects"
-        className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4"
+  const stageHeader = (
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/15 bg-slate-950/75 px-3 py-2 text-white shadow-sm backdrop-blur-md">
+      <Link
+        to="/"
+        search={{}}
+        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-200 transition hover:bg-white/10 hover:text-white"
       >
-        {neighbors.prev ? (
-          <Link
-            to="/projects/$slug"
-            params={{ slug: neighbors.prev.slug }}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
-          >
-            ← {neighbors.prev.title}
-          </Link>
-        ) : (
-          <span />
-        )}
+        <span aria-hidden="true">←</span>
+        <span>Explore</span>
+      </Link>
 
-        {neighbors.next && (
-          <Link
-            to="/projects/$slug"
-            params={{ slug: neighbors.next.slug }}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
+      <span aria-hidden="true" className="h-4 w-px bg-white/15" />
+
+      <h1 className="text-sm font-semibold tracking-tight text-white">
+        {manifest.title}
+      </h1>
+
+      <span className="hidden sm:inline-flex">
+        <CategoryBadge category={manifest.category} />
+      </span>
+
+      {(neighbors.prev || neighbors.next) && (
+        <>
+          <span
+            aria-hidden="true"
+            className="hidden h-4 w-px bg-white/15 md:inline-block"
+          />
+          <nav
+            aria-label="Adjacent projects"
+            className="hidden items-center gap-1 md:flex"
           >
-            {neighbors.next.title} →
-          </Link>
-        )}
-      </nav>
+            {neighbors.prev && (
+              <Link
+                to="/projects/$slug"
+                params={{ slug: neighbors.prev.slug }}
+                title={`Previous: ${neighbors.prev.title}`}
+                aria-label={`Previous project: ${neighbors.prev.title}`}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs text-slate-200 transition hover:bg-white/10 hover:text-white"
+              >
+                ←
+              </Link>
+            )}
+            {neighbors.next && (
+              <Link
+                to="/projects/$slug"
+                params={{ slug: neighbors.next.slug }}
+                title={`Next: ${neighbors.next.title}`}
+                aria-label={`Next project: ${neighbors.next.title}`}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs text-slate-200 transition hover:bg-white/10 hover:text-white"
+              >
+                →
+              </Link>
+            )}
+          </nav>
+        </>
+      )}
     </div>
+  )
+
+  if (!LazyProject) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-16 text-center text-sm text-rose-800">
+        Unable to load this interactive experience.
+      </div>
+    )
+  }
+
+  return (
+    <Suspense
+      fallback={
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex h-[calc(100dvh-3.75rem)] w-full items-center justify-center bg-slate-950 text-sm text-slate-300"
+        >
+          Loading {manifest.title}…
+        </div>
+      }
+    >
+      <LazyProject
+        manifest={manifest}
+        stageHeader={stageHeader}
+        presets={presets}
+        onSavePreset={handleSavePreset}
+      />
+    </Suspense>
   )
 }

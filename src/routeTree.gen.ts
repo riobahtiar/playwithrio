@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DocsRouteImport } from './routes/docs'
 import { Route as KitsRouteImport } from './routes/kits'
 import { Route as SandboxRouteImport } from './routes/sandbox'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
@@ -18,6 +19,11 @@ import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KitsRoute = KitsRouteImport.update({
@@ -43,6 +49,7 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/docs': typeof DocsRoute
   '/kits': typeof KitsRoute
   '/sandbox': typeof SandboxRoute
   '/api/health': typeof ApiHealthRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/docs': typeof DocsRoute
   '/kits': typeof KitsRoute
   '/sandbox': typeof SandboxRoute
   '/api/health': typeof ApiHealthRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/docs': typeof DocsRoute
   '/kits': typeof KitsRoute
   '/sandbox': typeof SandboxRoute
   '/api/health': typeof ApiHealthRoute
@@ -65,15 +74,23 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/kits' | '/sandbox' | '/api/health' | '/projects/$slug'
+  fullPaths:
+    '/' | '/docs' | '/kits' | '/sandbox' | '/api/health' | '/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/kits' | '/sandbox' | '/api/health' | '/projects/$slug'
+  to: '/' | '/docs' | '/kits' | '/sandbox' | '/api/health' | '/projects/$slug'
   id:
-    '__root__' | '/' | '/kits' | '/sandbox' | '/api/health' | '/projects/$slug'
+    | '__root__'
+    | '/'
+    | '/docs'
+    | '/kits'
+    | '/sandbox'
+    | '/api/health'
+    | '/projects/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DocsRoute: typeof DocsRoute
   KitsRoute: typeof KitsRoute
   SandboxRoute: typeof SandboxRoute
   ApiHealthRoute: typeof ApiHealthRoute
@@ -87,6 +104,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kits': {
@@ -122,6 +146,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DocsRoute: DocsRoute,
   KitsRoute: KitsRoute,
   SandboxRoute: SandboxRoute,
   ApiHealthRoute: ApiHealthRoute,

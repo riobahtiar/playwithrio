@@ -70,10 +70,14 @@ export function ThreeStage({
   const containerRef = useRef<HTMLDivElement | null>(null)
   const setupRef = useRef(onSetup)
   setupRef.current = onSetup
+  const initialCameraRef = useRef({ cameraPosition, cameraTarget })
 
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
+
+    const { cameraPosition: initPos, cameraTarget: initTarget } =
+      initialCameraRef.current
 
     const width = Math.max(container.clientWidth, 1)
     const height = Math.max(container.clientHeight, 1)
@@ -82,8 +86,8 @@ export function ThreeStage({
     scene.background = new THREE.Color(backgroundColor)
 
     const camera = new THREE.PerspectiveCamera(fov, width / height, 0.1, 200)
-    camera.position.set(...cameraPosition)
-    camera.lookAt(...cameraTarget)
+    camera.position.set(...initPos)
+    camera.lookAt(...initTarget)
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -110,7 +114,7 @@ export function ThreeStage({
       controls.maxPolarAngle = Math.PI / 2 - 0.03
       controls.minDistance = 3
       controls.maxDistance = 42
-      controls.target.set(...cameraTarget)
+      controls.target.set(...initTarget)
       controls.update()
     }
 
@@ -159,7 +163,7 @@ export function ThreeStage({
         container.removeChild(renderer.domElement)
       }
     }
-  }, [ariaLabel, backgroundColor, cameraPosition, cameraTarget, enableOrbit, fov])
+  }, [ariaLabel, backgroundColor, enableOrbit, fov])
 
   return (
     <div

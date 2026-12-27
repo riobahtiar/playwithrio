@@ -7,7 +7,7 @@ export const flowFieldAtelierMeta: ProjectManifest = {
   slug: 'flow-field-atelier',
   title: 'Flow Field Atelier',
   summary:
-    'Generative 2D vector-field composition studio on HiDPI Canvas. Tune turbulence, particle density, and curated color palettes, then export artwork directly to PNG.',
+    'Generative 2D vector-field composition studio. Tune turbulence, ribbon density, and curated color palettes, then export artwork directly to PNG.',
   category: '2d-design',
   engine: 'canvas-2d',
   status: 'featured',

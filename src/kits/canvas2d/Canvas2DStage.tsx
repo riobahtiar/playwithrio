@@ -53,13 +53,15 @@ export function Canvas2DStage({
   const elementRef = useRef<HTMLCanvasElement | null>(null)
   const onFrameRef = useRef(onFrame)
   const onResizeRef = useRef(onResize)
+  const canvasRefCb = useRef(canvasRef)
   onFrameRef.current = onFrame
   onResizeRef.current = onResize
+  canvasRefCb.current = canvasRef
 
   useEffect(() => {
     const canvas = elementRef.current
     if (!canvas) return
-    canvasRef?.(canvas)
+    canvasRefCb.current?.(canvas)
 
     const ctx = canvas.getContext('2d')
     if (!ctx) return
@@ -109,9 +111,9 @@ export function Canvas2DStage({
     return () => {
       window.cancelAnimationFrame(rafId)
       observer.disconnect()
-      canvasRef?.(null)
+      canvasRefCb.current?.(null)
     }
-  }, [canvasRef])
+  }, [])
 
   return (
     <div className={`relative h-full w-full overflow-hidden ${className}`}>

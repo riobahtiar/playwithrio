@@ -9,7 +9,7 @@ export const courtyardTowerMeta: ProjectManifest = {
   slug: 'courtyard-tower',
   title: 'Terraced Courtyard Tower',
   summary:
-    'Parametric multi-story residential tower demonstrating cross-project reuse by composing slabs and curtain walls exported from Modern Cantilever Pavilion.',
+    'Parametric multi-story residential tower with rotating floor plates, timber louvers, and glass curtain facades.',
   category: 'architecture',
   engine: 'three.js',
   status: 'interactive',
