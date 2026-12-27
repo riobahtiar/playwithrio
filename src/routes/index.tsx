@@ -287,6 +287,29 @@ function CategoryPreviewArt({
   category: ProjectCategory
   slug: string
 }) {
+  if (category === 'architecture' && slug === 'rumah-1001') {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 320 180"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-40 transition duration-300 group-hover:scale-105 group-hover:opacity-55"
+      >
+        <g stroke="#5eead4" strokeWidth="1.25" fill="none">
+          {/* Solar roof */}
+          <polygon points="82,42 238,42 224,26 96,26" fill="rgba(56,189,248,0.22)" />
+          {/* 3-story tropical tiers */}
+          <rect x="74" y="42" width="172" height="32" />
+          <rect x="64" y="74" width="192" height="36" />
+          <rect x="64" y="110" width="192" height="38" />
+          {/* Detached perimeter fence */}
+          <line x1="26" y1="148" x2="294" y2="148" stroke="#a7f3d0" />
+          <line x1="34" y1="126" x2="34" y2="148" stroke="#a7f3d0" />
+          <line x1="286" y1="126" x2="286" y2="148" stroke="#a7f3d0" />
+        </g>
+      </svg>
+    )
+  }
+
   if (category === 'architecture' && slug === 'courtyard-tower') {
     return (
       <svg

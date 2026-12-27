@@ -12,6 +12,7 @@ import { courtyardTowerMeta } from '~/projects/courtyard-tower/meta'
 import { flowFieldAtelierMeta } from '~/projects/flow-field-atelier/meta'
 import { modernPavilionMeta } from '~/projects/modern-pavilion/meta'
 import { orbitalRunnerMeta } from '~/projects/orbital-runner/meta'
+import { rumah1001Meta } from '~/projects/rumah-1001/meta'
 import { springHarmonicLabMeta } from '~/projects/spring-harmonic-lab/meta'
 
 /**
@@ -42,6 +43,7 @@ export interface PlaygroundProjectProps {
  * 3. Add its lazy dynamic import entry to {@link PROJECT_LOADERS}.
  */
 export const PROJECT_MANIFESTS: readonly ProjectManifest[] = [
+  rumah1001Meta,
   modernPavilionMeta,
   courtyardTowerMeta,
   orbitalRunnerMeta,
@@ -58,6 +60,7 @@ export const PROJECT_LOADERS: Record<
   string,
   () => Promise<{ default: ComponentType<PlaygroundProjectProps> }>
 > = {
+  'rumah-1001': () => import('~/projects/rumah-1001'),
   'modern-pavilion': () => import('~/projects/modern-pavilion'),
   'courtyard-tower': () => import('~/projects/courtyard-tower'),
   'orbital-runner': () => import('~/projects/orbital-runner'),

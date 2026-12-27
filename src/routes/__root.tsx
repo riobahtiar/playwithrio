@@ -34,7 +34,7 @@ function RootLayout() {
     select: (state) =>
       state.matches.some(
         (match) =>
-          match.routeId === '/projects/$slug' && match.status === 'success',
+          match.routeId === '/projects/$slug' && match.status !== 'notFound',
       ),
   })
 
