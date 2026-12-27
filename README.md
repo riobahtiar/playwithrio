@@ -1,6 +1,8 @@
 # PlayWithRio — Creative 3D, Architecture, Game & 2D Playground
 
-**PlayWithRio** is a modular interactive playground managed by **TanStack Start**, built with **Bun** in development and deployed to **Netlify** in production. It hosts Three.js architectural models, 3D mini-games, generative 2D design studies, and motion/animation labs under one clean, reusable architecture.
+**Live Demo:** https://playwithrio.netlify.app/
+
+**PlayWithRio** is a modular interactive playground managed by **TanStack Start**, running purely on **Bun** in local development (`bun dev`) and targeting **Netlify** for production and deploy preview builds. It hosts Three.js architectural models, 3D mini-games, generative 2D design studies, and motion/animation labs under one clean, reusable architecture.
 
 ## Highlights
 
@@ -33,6 +35,10 @@ bun run typecheck  # Strict TypeScript check
 bun run build      # Build client + SSR + Netlify serverless output
 bun run check      # Typecheck + production build
 ```
+
+## Branching & Pull Request Policy
+
+Direct pushes, force pushes, and deletion on `master` are blocked by a GitHub Ruleset (with zero bypasses). Do not commit directly to `master` locally—create a dedicated feature branch (or an isolated git worktree off `origin/master`, which is required for AI agents per [AGENTS.md](AGENTS.md)) and merge via a Pull Request into `master`.
 
 ## Documentation
 
