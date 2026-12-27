@@ -17,7 +17,9 @@ interface SpringNode {
  * Spring Harmonic Lab — Interactive coupled-spring motion & wave animation study.
  * Reuses `Canvas2DStage` from `~/kits/canvas2d`.
  */
-export default function SpringHarmonicLabProject(_props: PlaygroundProjectProps) {
+export default function SpringHarmonicLabProject({
+  stageHeader,
+}: PlaygroundProjectProps) {
   const [nodesCount, setNodesCount] = useState(28)
   const [stiffness, setStiffness] = useState(140)
   const [damping, setDamping] = useState(2.2)
@@ -125,6 +127,7 @@ export default function SpringHarmonicLabProject(_props: PlaygroundProjectProps)
 
   return (
     <StageShell
+      header={stageHeader}
       controlsLabel="Spring Harmonic Lab animation controls"
       stage={
         <Canvas2DStage

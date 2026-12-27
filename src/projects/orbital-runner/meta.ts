@@ -7,7 +7,7 @@ export const orbitalRunnerMeta: ProjectManifest = {
   slug: 'orbital-runner',
   title: 'Orbital Lane Runner',
   summary:
-    'Fast-paced 3D arcade dodging game built on the shared ThreeStage kit. Switch lanes with A/D or arrow keys, dodge incoming monoliths, and push your high score.',
+    'Fast-paced 3D arcade dodging game. Switch lanes with A/D or arrow keys, dodge incoming monoliths, and push your high score.',
   category: 'game',
   engine: 'three.js',
   status: 'interactive',

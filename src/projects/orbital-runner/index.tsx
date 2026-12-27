@@ -19,7 +19,9 @@ interface Obstacle {
  * Orbital Lane Runner — Interactive 3D arcade dodging mini-game built with Three.js.
  * Reuses `ThreeStage` and `createStudioLighting` from `~/kits/three`.
  */
-export default function OrbitalRunnerProject(_props: PlaygroundProjectProps) {
+export default function OrbitalRunnerProject({
+  stageHeader,
+}: PlaygroundProjectProps) {
   const [score, setScore] = useState(0)
   const [bestScore, setBestScore] = useState(0)
   const [speedMultiplier, setSpeedMultiplier] = useState(1.0)
@@ -202,6 +204,7 @@ export default function OrbitalRunnerProject(_props: PlaygroundProjectProps) {
 
   return (
     <StageShell
+      header={stageHeader}
       controlsLabel="Orbital Lane Runner game controls"
       stage={
         <ThreeStage
@@ -214,19 +217,41 @@ export default function OrbitalRunnerProject(_props: PlaygroundProjectProps) {
         />
       }
       overlay={
-        <>
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2">
           <span className="rounded-md bg-slate-950/85 px-2.5 py-1 font-mono text-xs font-semibold text-teal-300">
             SCORE {score}
           </span>
           <span className="rounded-md bg-slate-950/85 px-2.5 py-1 font-mono text-xs text-slate-300">
             BEST {bestScore}
           </span>
+          <div className="flex items-center gap-1.5 md:hidden">
+            <button
+              type="button"
+              onClick={() => moveLane(-1)}
+              aria-label="Steer left"
+              className="min-h-9 rounded-lg border border-white/20 bg-slate-950/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={() => moveLane(1)}
+              aria-label="Steer right"
+              className="min-h-9 rounded-lg border border-white/20 bg-slate-950/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur"
+            >
+              →
+            </button>
+          </div>
           {gameOver && (
-            <span className="rounded-md bg-rose-600 px-2.5 py-1 font-mono text-xs font-semibold text-white">
-              COLLISION · PRESS R OR RESTART
-            </span>
+            <button
+              type="button"
+              onClick={restartGame}
+              className="rounded-md bg-rose-600 px-2.5 py-1 font-mono text-xs font-semibold text-white hover:bg-rose-700"
+            >
+              COLLISION · TAP OR PRESS R TO RESTART
+            </button>
           )}
-        </>
+        </div>
       }
       controls={
         <>

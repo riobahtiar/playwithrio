@@ -40,6 +40,7 @@ const LIGHTING_OPTIONS: ReadonlyArray<{ value: LightingPreset; label: string }> 
  * `~/projects/modern-pavilion/exports` without coupling to that project's scene.
  */
 export default function CourtyardTowerProject({
+  stageHeader,
   presets,
 }: PlaygroundProjectProps) {
   const [floors, setFloors] = useState(5)
@@ -219,6 +220,7 @@ export default function CourtyardTowerProject({
 
   return (
     <StageShell
+      header={stageHeader}
       controlsLabel="Courtyard Tower parametric controls"
       stage={
         <ThreeStage
@@ -231,7 +233,7 @@ export default function CourtyardTowerProject({
       overlay={
         <>
           <span className="rounded-md bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur">
-            Reuses ~/projects/modern-pavilion/exports
+            Drag to orbit · Scroll to zoom
           </span>
           <span className="rounded-md bg-teal-600/90 px-2.5 py-1 font-mono text-[11px] font-medium text-white">
             {floors} floors · {twistDeg}°/floor
@@ -242,7 +244,7 @@ export default function CourtyardTowerProject({
         <>
           <ControlSection
             title="Parametric Massing"
-            description="Every floor composes slabs & glazing exported from Modern Pavilion"
+            description="Adjust floor count and terrace rotation"
           >
             <RangeControl
               label="Stories"
@@ -281,7 +283,7 @@ export default function CourtyardTowerProject({
           </ControlSection>
 
           {presets.length > 0 && (
-            <ControlSection title="Server Presets">
+            <ControlSection title="Saved Views">
               <div className="flex flex-wrap gap-1.5">
                 {presets.map((preset) => (
                   <button

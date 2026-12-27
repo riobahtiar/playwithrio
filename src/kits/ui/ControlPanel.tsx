@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react'
 
 /**
- * Collapsible-friendly inspector section inside a playground control sidebar.
+ * Clean control group inside the floating playground controls drawer.
  */
 export function ControlSection({
   title,
@@ -13,16 +13,16 @@ export function ControlSection({
   children: ReactNode
 }) {
   return (
-    <section className="space-y-3 border-b border-slate-200 pb-4 last:border-0 last:pb-0">
+    <section className="space-y-2.5 border-b border-slate-200/80 pb-4 last:border-0 last:pb-0">
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
           {title}
         </h3>
         {description && (
           <p className="mt-0.5 text-xs text-slate-500">{description}</p>
         )}
       </div>
-      <div className="space-y-3">{children}</div>
+      <div className="space-y-2.5">{children}</div>
     </section>
   )
 }
@@ -51,7 +51,7 @@ export function RangeControl({
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between gap-2 text-xs">
-        <label htmlFor={id} className="font-medium text-slate-700">
+        <label htmlFor={id} className="font-medium text-slate-800">
           {label}
         </label>
         <span className="font-mono text-slate-900">
@@ -90,12 +90,12 @@ export function SegmentedControl<T extends string>({
   const name = useId()
   return (
     <fieldset className="space-y-1.5">
-      <legend className="text-xs font-medium text-slate-700">{legend}</legend>
+      <legend className="text-xs font-medium text-slate-800">{legend}</legend>
       <div className="grid grid-cols-2 gap-1.5">
         {options.map((opt) => (
           <label
             key={opt.value}
-            className="flex min-h-9 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50 has-[:checked]:text-teal-900"
+            className="flex min-h-9 cursor-pointer items-center justify-center rounded-lg border border-slate-300/90 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition has-[:checked]:border-teal-700 has-[:checked]:bg-teal-50 has-[:checked]:text-teal-900"
           >
             <input
               type="radio"
@@ -128,7 +128,10 @@ export function ToggleControl({
   const id = useId()
   return (
     <div className="flex items-center justify-between gap-3">
-      <label htmlFor={id} className="cursor-pointer text-xs font-medium text-slate-700">
+      <label
+        htmlFor={id}
+        className="cursor-pointer text-xs font-medium text-slate-800"
+      >
         {label}
       </label>
       <input

@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import {
   CATEGORY_META,
   PROJECT_CATEGORIES,
@@ -21,6 +21,8 @@ import { springHarmonicLabMeta } from '~/projects/spring-harmonic-lab/meta'
 export interface PlaygroundProjectProps {
   /** Serializable project manifest. */
   manifest: ProjectManifest
+  /** Floating top-left viewport header injected by the stage route. */
+  stageHeader?: ReactNode
   /** Server-loaded presets for this project (empty array if none). */
   presets: ProjectPreset[]
   /** Callback to persist a new preset via the typed server function. */

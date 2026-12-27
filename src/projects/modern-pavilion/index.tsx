@@ -36,6 +36,7 @@ const LIGHTING_OPTIONS: ReadonlyArray<{ value: LightingPreset; label: string }> 
  * consumed by other projects in `src/projects/`.
  */
 export default function ModernPavilionProject({
+  stageHeader,
   presets,
   onSavePreset,
 }: PlaygroundProjectProps) {
@@ -295,7 +296,7 @@ export default function ModernPavilionProject({
         params: { lighting, roofCutaway, wireframe, poolShimmer },
       })
       setPresetName('')
-      setSaveMessage(`Saved "${trimmed}" via server function.`)
+      setSaveMessage(`Saved "${trimmed}".`)
     } catch (error) {
       setSaveMessage(
         error instanceof Error ? error.message : 'Unable to save preset.',
@@ -307,6 +308,7 @@ export default function ModernPavilionProject({
 
   return (
     <StageShell
+      header={stageHeader}
       controlsLabel="Modern Pavilion architectural controls"
       stage={
         <ThreeStage
@@ -329,8 +331,8 @@ export default function ModernPavilionProject({
       controls={
         <>
           <ControlSection
-            title="Environment & Lighting"
-            description="Powered by ~/kits/three createStudioLighting"
+            title="Lighting"
+            description="Switch sun angle and atmosphere"
           >
             <SegmentedControl
               legend="Time of day"
@@ -362,8 +364,8 @@ export default function ModernPavilionProject({
           </ControlSection>
 
           <ControlSection
-            title="Server Presets"
-            description="Loaded on the server and persisted via POST server function"
+            title="Saved Views"
+            description="Switch presets or save your current setup"
           >
             <div className="flex flex-wrap gap-1.5">
               {presets.map((preset) => (

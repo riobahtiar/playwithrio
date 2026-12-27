@@ -47,7 +47,9 @@ interface Particle {
  * Flow Field Atelier — Generative 2D design studio on HiDPI Canvas.
  * Reuses `Canvas2DStage` from `~/kits/canvas2d` and exports artwork to PNG.
  */
-export default function FlowFieldAtelierProject(_props: PlaygroundProjectProps) {
+export default function FlowFieldAtelierProject({
+  stageHeader,
+}: PlaygroundProjectProps) {
   const [palette, setPalette] = useState<PaletteKey>('mineral')
   const [particleCount, setParticleCount] = useState(420)
   const [turbulence, setTurbulence] = useState(3.2)
@@ -70,8 +72,22 @@ export default function FlowFieldAtelierProject(_props: PlaygroundProjectProps) 
   }, [])
 
   const handleResize = useCallback(
-    ({ width, height }: { width: number; height: number }) => {
-      reseed(width, height, stateRef.current.particleCount)
+    ({
+      ctx,
+      width,
+      height,
+    }: {
+      ctx: CanvasRenderingContext2D
+      width: number
+      height: number
+    }) => {
+      if (particlesRef.current.length === 0) {
+        reseed(width, height, stateRef.current.particleCount)
+      } else {
+        // Fill background cleanly after resize without discarding active particle state
+        ctx.fillStyle = PALETTES[stateRef.current.palette].bg
+        ctx.fillRect(0, 0, width, height)
+      }
     },
     [reseed],
   )
@@ -141,6 +157,7 @@ export default function FlowFieldAtelierProject(_props: PlaygroundProjectProps) 
 
   return (
     <StageShell
+      header={stageHeader}
       controlsLabel="Flow Field Atelier 2D design controls"
       stage={
         <Canvas2DStage
@@ -154,7 +171,7 @@ export default function FlowFieldAtelierProject(_props: PlaygroundProjectProps) 
       }
       overlay={
         <span className="rounded-md bg-slate-950/75 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur">
-          HiDPI Canvas 2D · {particleCount} ribbons
+          {particleCount} ribbons · {palette}
         </span>
       }
       controls={
